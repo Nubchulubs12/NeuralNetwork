@@ -3,15 +3,11 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        neuralNetwork nn = new neuralNetwork();
+        FlexibleNN nn = new FlexibleNN(2,32,3);
         System.out.println("Training neural network to learn x1 ? x2. ");
-        nn.trainCompare(100000);
-
-
-        nn.test();
-        double acc = nn.evaluateAccuracy();
+        nn.trainCompare(10000);
+        double acc = nn.calculateAccuracy();
         System.out.printf("Final accuracy on 10x10 grid: %.2f%%%n", acc * 100);
-        AsciiVisualizer.printGrid(nn);
         Scanner scanner = new Scanner(System.in);
         System.out.println("Interactive mode (x1 ? x2)");
         System.out.println("Enter any numbers (type q to quit.)");
@@ -38,7 +34,7 @@ public class Main {
             }
             double x1Scaled = nn.scale(x1, maxRange);
             double x2Scaled = nn.scale(x2, maxRange);
-            double[] out = nn.predict3(x1Scaled,x2Scaled);
+            double[] out = nn.forward(new double[]{x1Scaled, x2Scaled});
             String label = nn.classify(x1Scaled, x2Scaled);
             System.out.printf("Input (%.3f, %.3f) scaled -> (%.3f, %.3f)\n",
                     x1, x2, x1Scaled, x2Scaled);
